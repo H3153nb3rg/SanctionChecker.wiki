@@ -2,11 +2,33 @@
 
 ## About
 
+### General Info
+
 ### Config
 
 In this chapter we will discuss the several sections of configuration as they appeare in the configuration file
 
-#### Spring
+general terms used later one
+
+1. Stream
+
+A Stream in our context is a logical clustered technical group of functionality around a specific topic. Where specific handling of the artefacts at parsing or visualisation time is needed. Basically - as we deal with fincancial transaction at the moment we define one stream for _swift_ and another for _sepa_ transactions.
+Both need special tratment during their livetime, and therefore we keep them distinct.  
+    
+2. Watchlist
+
+In general just a list of structured tokens. As we get into detail we will discuss the common structure used by the framework.
+
+2. Referencelists
+
+Simple Key Value Pair lists - commonly used for translation ( ISO code -> country name ) 
+
+
+
+
+
+
+#### Spring Config
 
 ### Startup & Parametrisation
 
