@@ -34,7 +34,7 @@ see Details page
 
 if not explicity passed _SanctionChecker.xml_ is searched in classpath  
 
-**SanctionChecker** 
+**SanctionChecker**  
 Configuration Root node for the analysis engine. All the to be used streams and the set of watchlists for analysis have to be provided.  
  
     `<bean id="SanctionChecker" class="at.jps.sanction.core.Checker" init-method="initialize" destroy-method="close"  lazy-init="true">   `
@@ -75,7 +75,7 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
 				`<ref local="NSWHList"/>`  
 				`<ref local="IAList"/>`  
 			`</list>			`  
-		`</property>`  
+		`</property>  `
    `</bean>`  
 
 
