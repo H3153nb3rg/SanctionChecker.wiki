@@ -1,9 +1,15 @@
 # SanctionChecker
----> under construction  
+
+SanctionChecker provides a convenient / extensible / adaptable and complete flexible way to cover the workflow of message analysis (automated bulk) and case managemant ( selective manual).  
+Can be easily adapted with specific implementations for ( analysis / hit manangement and optimization).  
+
 
 ***
 
 ## About
+
+Provides as frameworking toolset with generic approach for analysis of patterns in given messages.  
+Available implementation focussed on financial transaction analysis. 
 
 ### General Info
 
