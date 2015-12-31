@@ -12,9 +12,9 @@ The following lists are supported (implemented)
 ### Reference Lists
 
 1. **BIC Translation** List ( static Lookup List to map BICCodes to Bank Names)
-1. **Country **List ( static Lookup List to map Country ISO Codes to Country Names)
-1. **Currency **List ( static Lookup List to map Currency ISO COdes to Currency Descriptions)
-1. **NCCTList **( static Lookup List of Country ISO Codes for lookup in IBAN & BICs)
+1. **Country** List ( static Lookup List to map Country ISO Codes to Country Names)
+1. **Currency** List ( static Lookup List to map Currency ISO COdes to Currency Descriptions)
+1. **NCCT** List ( static Lookup List of Country ISO Codes for lookup in IBAN & BICs)
 
 
 
