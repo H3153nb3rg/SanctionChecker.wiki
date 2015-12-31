@@ -9,7 +9,7 @@ Can be easily adapted with specific implementations for ( analysis / hit manange
 ## About
 
 Provides as frameworking toolset with generic approach for analysis of patterns in given messages.  
-Available implementation focussed on financial transaction analysis. 
+Available implementation focussed on financial transaction analysis (SWIFT & SEPA transactions). 
 
 ### General Info
 
