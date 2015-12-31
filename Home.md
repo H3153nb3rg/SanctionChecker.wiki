@@ -1,5 +1,8 @@
 # SanctionChecker
----> under construction
+---> under construction  
+
+***
+
 ## About
 
 ### General Info
@@ -21,12 +24,19 @@ In general just a list of structured tokens. As we get into detail we will discu
 
 Simple Key Value Pair lists - commonly used for translation and lookup
 
+see Details page
+
+
+***
+
 
 #### Spring Config
 
+if not explicity passed _SanctionChecker.xml_ is searched in classpath  
+
 **SanctionChecker** 
 Configuration Root node for the analysis engine. All the to be used streams and the set of watchlists for analysis have to be provided.  
-`<bean id="SanctionChecker" class="at.jps.sanction.core.Checker" init-method="initialize" destroy-method="close" lazy-init="true">   `
+    `<bean id="SanctionChecker" class="at.jps.sanction.core.Checker" init-method="initialize" destroy-method="close"  lazy-init="true">   `
 		`<property name="listConfig">  `
 			`<ref local ="ListConfig"/>  `
 		`</property>  `
@@ -35,12 +45,13 @@ Configuration Root node for the analysis engine. All the to be used streams and 
 		    	`<ref local="StreamManagerSwift"/>      `
 		    `</list>		 	``
 		`</property>  `
-  `</bean>`
+    `</bean>`
 
  
 **ListConfig**  
-Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for ALL active streams!  
-` <bean id="ListConfig" class="at.jps.sanction.core.ListConfigHolder" init-method="initialize" scope="singleton">`   
+Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for ALL active streams!  Provide Bean Names that are defined in the used spring configuration file.  
+
+    ` <bean id="ListConfig" class="at.jps.sanction.core.ListConfigHolder" init-method="initialize" scope="singleton">`   
 		`<property name="watchLists" >`  
 			`<list>`  
 				`<ref local="OFACList"/>    `  
