@@ -76,8 +76,8 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
 				`<ref local="IAList"/>`  
 			`</list>			`  
 		`</property>  `
-   `</bean>`  
-
+   `</bean>`
+  
 
 ### Startup & Parametrisation
 
