@@ -24,7 +24,7 @@ In general just a list of structured tokens. As we get into detail we will discu
 
 Simple Key Value Pair lists - commonly used for translation and lookup
 
-see Details page
+see [Watchlist details](https://github.com/H3153nb3rg/SanctionChecker/wiki/Watchlists,-Reference-Lists#watchlists)
 
 
 ***
@@ -44,7 +44,7 @@ Configuration Root node for the analysis engine. All the to be used streams and 
    		`<property name="streamManagers" >  `
 		    `<list>  `
 		    	`<ref local="StreamManagerSwift"/>      `
-		    `</list>		 	``
+		    `</list>		 	`
 		`</property>  `
     `</bean>`
 
@@ -76,8 +76,9 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
 				`<ref local="IAList"/>`  
 			`</list>			`  
 		`</property>  `
-   `</bean>`
-  
+    `</bean>`
+
+ 
 
 ### Startup & Parametrisation
 
