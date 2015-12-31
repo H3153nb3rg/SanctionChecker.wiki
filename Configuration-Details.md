@@ -1,3 +1,6 @@
+## SanctionChecker Configuration
+
+configuration is based on Spring IOC so all spring rules apply to the engine configuration!
 
 **SanctionChecker**  
 Configuration Root node for the analysis engine. All the to be used streams and the set of watchlists for analysis have to be provided.  
