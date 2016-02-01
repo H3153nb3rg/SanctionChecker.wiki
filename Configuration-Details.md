@@ -50,12 +50,15 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
 Stream specific configuration options used during analysis (this configuration can be stream specific).
 Thresholds for fuzzy text search, basically generic (depending on the provided implementation) in our case financial transaction fields to be analyzed are listed. 
 
-`    <bean id="StreamConfigSwift" class="at.jps.sanction.domain.swift.StreamConfig" scope="singleton" lazy-init="true">`  
+    `<bean id="StreamConfigSwift" class="at.jps.sanction.domain.swift.StreamConfig" scope="singleton" lazy-init="true">`  
 		`<!-- fields & fuzziness -->`	
 		`<property name="minTokenLen" value="2"/>`  
 		`<property name="minRelVal" value="79"/>`  
 		`<property name="minAbsVal" value="60"/>`  
 		`<property name="fuzzyVal" value="20"/>`  		
-		`<property name="checkFields" value="20,21R,23B,28D,32A,32B,33B,50K,53A,56A,57A,58A,59A,59,70,71A,KS,KH,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA,50F,59F"/>`
+		`<property name="checkFields"  value="20,21R,23B,28D,32A,32B,33B,50K,53A,56A,57A,58A,59A,59,70,71A,KS,KH,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA,50F,59F"/>`
 		`<property name="BICFields"   value="53A,56A,57A,58A,59A,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA"/>`  
-		`<property name="fuzzyFields"  value="20,21R,23B,28D,32A,32B,33B,50K,53A,56A,57A,58A,59A,59,70,71A,KS,KH,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA,50F,59F"/>`  </bean>`  
+		`<property name="fuzzyFields"  value="20,21R,23B,28D,32A,32B,33B,50K,53A,56A,57A,58A,59A,59,70,71A,KS,KH,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA,50F,59F"/>`       `  </bean>`  
+
+  
+ 
