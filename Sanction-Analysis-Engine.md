@@ -2,6 +2,7 @@
 
 SanctionChecker provides a convenient / extensible / adaptable and complete flexible way to cover the workflow of message analysis (automated bulk) and case managemant ( selective manual).  
 Can be easily adapted with specific implementations for ( analysis / hit manangement and optimization).  
+The current implementation is focussed on sanction screening in financial transaction screening context.
 
 
 ***
@@ -42,7 +43,7 @@ see [Watchlist details](https://github.com/H3153nb3rg/SanctionChecker/wiki/Watch
 
 #### Spring Config
 
-if not explicity passed _SanctionChecker.xml_ is searched in classpath  
+if not explicity passed the core configuration file _SanctionChecker.xml_ is searched in classpath  
 
 see [Configuration details](https://github.com/H3153nb3rg/SanctionChecker/wiki/Configuration-Details#sanctionchecker-configuration)
 
