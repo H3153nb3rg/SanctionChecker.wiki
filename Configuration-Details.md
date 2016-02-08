@@ -34,7 +34,7 @@ This file contains - global configuration items which are to be provided only on
 
 ## SanctionChecker
 
-Configuration Root node for the analysis engine. All the to be used streams and the set of watchlists for analysis have to be provided.  
+Configuration Root node for the analysis engine. A list of **streams** and the set of **watchlists **for analysis have to be provided.  
  
     `<bean id="SanctionChecker" class="at.jps.sanction.core.Checker" init-method="initialize" destroy-method="close"  lazy-init="true">   `
 		`<property name="listConfig">  `
@@ -48,7 +48,7 @@ Configuration Root node for the analysis engine. All the to be used streams and 
     `</bean>`
 
  
-**ListConfig**  
+## ListConfig
 Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for ALL active streams!  Provide Bean Names that are defined in the used spring configuration file.  
 
     ` <bean id="ListConfig" class="at.jps.sanction.core.ListConfigHolder" init-method="initialize" scope="singleton">`   
@@ -77,7 +77,7 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
 		`</property>  `
     `</bean>`
 
-**StreamConfig**  
+## StreamConfig
 Stream specific configuration options used during analysis (this configuration can be stream specific).
 Thresholds for fuzzy text search, basically generic (depending on the provided implementation) in our case financial transaction fields to be analyzed are listed. 
 
