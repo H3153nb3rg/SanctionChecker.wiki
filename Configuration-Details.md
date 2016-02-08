@@ -28,8 +28,11 @@ All the sections will be discussed in detail to get a feeling on how things inte
     
 `</beans>`
 
+# SanctionChecker-GLOBAL
+This file contains - as the name implies global configuration items which are to be provided only once per installation.
 
-**SanctionChecker**  
+**## SanctionChecker**  
+
 Configuration Root node for the analysis engine. All the to be used streams and the set of watchlists for analysis have to be provided.  
  
     `<bean id="SanctionChecker" class="at.jps.sanction.core.Checker" init-method="initialize" destroy-method="close"  lazy-init="true">   `
