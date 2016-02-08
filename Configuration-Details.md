@@ -2,6 +2,33 @@
 
 configuration is based on Spring IOC so all spring rules apply to the engine configuration!
 
+the configuration is split in several modules which might be adapted/enhanced used alternativly or combined based on the desired target screnario. 
+All the sections will be discussed in detail to get a feeling on how things interact or configuration depends  
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+	
+    <!-- GLOBAL CONFIG -->
+    <import resource="SanctionChecker-GLOBAL.xml" />
+       
+    <!-- STREAM CONFIG -->
+    <import resource="SanctionChecker-Stream-SEPA.xml" />
+   		
+    <!-- QUEUE CONFIG -->
+    <import resource="SanctionChecker-Queues-File.xml" />
+		   
+    <!-- WATCHLIST CONFIG -->
+    <import resource="SanctionChecker-WatchLists.xml" />
+	
+    <!-- GUI CONFIG -->
+    <import resource="SanctionChecker-GUI.xml" />
+    	
+    
+</beans>
+
+
 **SanctionChecker**  
 Configuration Root node for the analysis engine. All the to be used streams and the set of watchlists for analysis have to be provided.  
  
