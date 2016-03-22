@@ -1,9 +1,13 @@
-## SanctionChecker Configuration
+# SanctionChecker Configuration
 
 configuration is based on Spring IOC so all spring rules apply to the engine configuration!
 
 the configuration is split in several modules which might be adapted/enhanced used alternativly or combined based on the desired target screnario. 
 All the sections will be discussed in detail to get a feeling on how things interact or configuration depends  
+
+## SanctionChecker
+
+Configuration Root node for the analysis engine. A list of **streams** and the set of **watchlists **for analysis have to be provided.  
 
 ```xml
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -29,13 +33,8 @@ All the sections will be discussed in detail to get a feeling on how things inte
 </beans>
 ```
 
-# SanctionChecker-GLOBAL
+## SanctionChecker-GLOBAL
 This file contains - global configuration items which are to be provided only once per installation.
-
-
-## SanctionChecker
-
-Configuration Root node for the analysis engine. A list of **streams** and the set of **watchlists **for analysis have to be provided.  
 
 ```xml
     <!-- Global Stream Definition -->
@@ -101,7 +100,7 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
    </bean>
 ```
 
-# SanctionChecker-Stream  
+## SanctionChecker-Stream  
 
 stream specific configuration which covers the data in and output as well as the internal processing is configured here. 
 
@@ -234,4 +233,142 @@ This section configures the processing part of the specific stream. Define numbe
 			
 	</bean>
 
+```
+## Individual Worker Configuration
+
+Each Worker should be defined with input and output queue 
+
+```xml
+   <!-- -->
+   <!-- workers -->
+   <!-- defined in order of processing -->
+   
+   <!-- InputProcessor             -->
+   <!-- Task: bring msgs into the system -->
+   
+	<bean id="InputProcessor" class="at.jps.sanction.core.io.file.FileInputWorker" init-method="initialize" destroy-method="close" scope="prototype">
+		 <!-- this implementation reads file based transactions and puts thems into the system -->
+		 
+		 <!-- implementation specific properties.. -->
+		<property name="path" value="${Input.Folder}\swift"/>
+		<property name="pattern" value="*.txt"/>
+		<property name="sleepMillisBetween" value="10000"/>
+		
+		<property name="fileParser" >
+			<ref bean="FileParser"/>
+		</property>
+
+		<!-- Queue to put parsed msg to -->
+		<property name="inputQueue" >
+			<ref bean="InputQueue"/>
+		</property>	
+
+		<!-- Queue to put defect msg to -->
+		<property name="defectQueue" >
+			<ref bean="DefectQueue"/>
+		</property>	
+		
+	</bean>
+
+	<bean id="FileParser" class="at.jps.sanction.domain.payment.swift.SwiftFileParser" scope="prototype">
+		<!-- parses swift messages for later analysis -->
+	</bean>
+
+	
+	<!-- AnalyserProcessor               -->
+	<!-- Task: analyse msgs / group hits -->
+	<bean id="MessageAnalyser" class="at.jps.sanction.domain.payment.swift.SwiftAnalyzer" init-method="initialize" destroy-method="close" scope="prototype">
+		<property name="sleepMillisBetween" value="100"/>
+		
+		<!-- Queue read msg from -->
+		<property name="inputQueue" >
+			<ref bean="InputQueue"/>
+		</property>	
+
+		<!-- Queue write msgs with hits -->
+		<property name="hitQueue" >
+			<ref bean="HitQueue"/>
+		</property>	
+		
+		<!-- Queue write msgs without hits -->
+		<property name="noHitQueue" >
+			<ref bean="NoHitQueue"/>
+		</property>	
+
+		<!-- Queue write defect msgs without hits -->
+		<property name="defectQueue" >
+			<ref bean="DefectQueue"/>
+		</property>	
+				
+	</bean>
+
+	<!-- Human Processors  (GUI)    -->
+	
+
+	<!-- PostProcessors             -->
+	<!-- Task: analyse user results 
+	and bring msg out of the system -->
+	
+	<bean id="PostProcessorHit" class="at.jps.sanction.domain.payment.swift.worker.SwiftPostHitWorker" init-method="initialize" destroy-method="close" scope="prototype">
+	
+		<!-- Queue read processed msgs -->
+		<property name="inQueue" >
+			<ref bean="FinalHitQueue"/>
+		</property>	
+
+		<!-- Queue write msgs -->
+		<property name="outQueue" >
+			<ref bean="OutHitQueue"/>
+		</property>	
+	
+	</bean>
+	
+	<bean id="PostProcessorNoHit" class="at.jps.sanction.domain.payment.swift.worker.SwiftPostNoHitWorker" init-method="initialize" destroy-method="close" scope="prototype">
+	
+		<!-- Queue read processed msgs -->
+		<property name="inQueue" >
+			<ref bean="FinalNoHitQueue"/>
+		</property>	
+
+		<!-- Queue write msgs -->
+		<property name="outQueue" >
+			<ref bean="OutNoHitQueue"/>
+		</property>	
+		
+	</bean>
+	
+	
+	<bean id="OutputProcessorHit" class="at.jps.sanction.core.io.file.FileOutputWorker" init-method="initialize" destroy-method="close" scope="prototype">
+	
+		<property name="path" value="${Output.Folder}\swift"/>
+		<property name="sleepMillisBetween" value="0"/>
+	
+		<property name="inQueue" >
+			<ref bean="OutHitQueue"/>
+		</property>	
+	
+	</bean>
+
+	<bean id="OutputProcessorNoHit" class="at.jps.sanction.core.io.file.FileOutputWorker" init-method="initialize" destroy-method="close" scope="prototype">
+	
+		<property name="path" value="${Output.Folder}\swift"/>
+		<property name="sleepMillisBetween" value="0"/>
+	
+		<property name="inQueue" >
+			<ref bean="OutNoHitQueue"/>
+		</property>	
+	
+	</bean>
+		
+	<bean id="ErrorProcessor" class="at.jps.sanction.core.io.file.FileOutputWorker" init-method="initialize" destroy-method="close" scope="prototype">
+		<!-- property name="filename" value="C:\\temp\\SanctionTest\\out\\swift\outfile.txt"/ -->		
+		<property name="path" value="${Output.Folder}\swift"/>
+		<property name="sleepMillisBetween" value="0"/>
+		
+		<!-- Queue read defect msgs -->
+		<property name="inQueue" >
+			<ref bean="DefectQueue"/>
+		</property>	
+		
+	</bean>
 ```
