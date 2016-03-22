@@ -48,20 +48,20 @@ if not explicity passed the core configuration file _SanctionChecker.xml_ is sea
 see [Configuration details](https://github.com/H3153nb3rg/SanctionChecker/wiki/Configuration-Details#sanctionchecker-configuration)
 
 
-### Startup & Parametrisation
+### Startup & Parametrisation SanctionChecker
 
 for JMX Support for Checker add the following VM defines
   
-  -Dorg.apache.activemq.SERIALIZABLE_PACKAGES=java.lang,java.util,org.apache.activemq,at.jps.sanction  
-  -Dcom.sun.management.jmxremote  
-  -Dcom.sun.management.jmxremote.local.only=false  
-  -Dcom.sun.management.jmxremote.authenticate=false  
-  -Djava.rmi.server.hostname=localhost  
-  -Dcom.sun.management.jmxremote.ssl=false  
-  -Dcom.sun.management.jmxremote.port=1617
+-Xms512m -Xmx2548m -XX:MaxPermSize=256m -XX:MaxNewSize=256m
+-Dorg.apache.activemq.SERIALIZABLE_PACKAGES=java.lang,java.util,org.apache.activemq,at.jps.sanction
+-Dcom.sun.management.jmxremote
+-Dcom.sun.management.jmxremote.local.only=false
+-Dcom.sun.management.jmxremote.authenticate=false
+-Djava.rmi.server.hostname=localhost
+-Dcom.sun.management.jmxremote.ssl=false
+-Dcom.sun.management.jmxremote.port=1617
 
-
-
+ at.jps.sanction.core.Checker
 
 
 
