@@ -5,7 +5,7 @@ configuration is based on Spring IOC so all spring rules apply to the engine con
 the configuration is split in several modules which might be adapted/enhanced used alternativly or combined based on the desired target screnario. 
 All the sections will be discussed in detail to get a feeling on how things interact or configuration depends  
 
-## SanctionChecker
+# SanctionChecker
 
 Configuration Root node for the analysis engine. A list of **streams** and the set of **watchlists **for analysis have to be provided.  
 
@@ -33,7 +33,7 @@ Configuration Root node for the analysis engine. A list of **streams** and the s
 </beans>
 ```
 
-## SanctionChecker-GLOBAL
+# SanctionChecker-GLOBAL
 This file contains - global configuration items which are to be provided only once per installation.
 
 ```xml
