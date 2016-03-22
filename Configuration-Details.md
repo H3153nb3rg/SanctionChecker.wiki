@@ -39,7 +39,7 @@ Configuration Root node for the analysis engine. A list of **streams** and the s
 
 ```xml
     <!-- Global Stream Definition -->
-   <bean id="SanctionChecker" class="at.jps.sanction.core.Checker" init-method="initialize" destroy-method="close" lazy-init="true">
+   <bean id="SanctionChecker" class="at.jps.sanction.core.Checker" init-method="initialize" destroy-method="close" lazy-init="true" scope="singleton">
    
 		<property name="listConfig">
 			<ref local ="ListConfig"/>
@@ -87,6 +87,17 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
 				<ref bean="IAList"/>
 			</list>			
 		</property>	
+                <property name="txNoHitOptimizationListHandler">
+			<ref bean="OptiNoHitList" />
+		</property>
+
+		<property name="txHitOptimizationListHandler">
+			<ref bean="OptiHitList" />
+		</property>
+
+		<property name="noWordHitListHandler">
+			<ref bean="NoWordHitList" />
+		</property>
    </bean>
 ```
 
@@ -103,18 +114,80 @@ Proposal:
 contains global settings specific to this stream
 
 ```xml
-<bean id="StreamConfigSEPA" class="at.jps.sanction.domain.swift.StreamConfig" scope="singleton" lazy-init="true">
+	<!--  default field config    -->
+    <bean id="defaultFieldConfig" class="at.jps.sanction.model.FieldCheckConfig" >
+   		<property name="fieldName" value="default" />
+   		<property name="fuzzy" value="true" />     
+   		<property name="tokenLen" value="2" />
+   		<property name="handleAsIBAN" value="false" />
+   		<property name="handleAsBIC" value="false" />
+   		<property name="entityType" value="Transport,Individual,Entity"/>  <!-- if supported this flags listentries see Entity -->
+   		<property name="watchlists">
+   		    <list>
+   		        <value>OFAC</value>
+   		        <value>EUList</value>
+   		        <value>INDSAN</value>
+   		        <value>FacPep</value>
+   		        <value>FacSan</value>
+   		    </list>    
+   		</property>
+		   		
+    </bean>    
+   
+	<bean id="StreamConfigSwift" class="at.jps.sanction.domain.payment.StreamConfig" init-method="initialize" scope="singleton" lazy-init="true">
 	
-			<!-- fields & fuzziness -->
+		<!-- fields & fuzziness    -->
+		<!-- mapping to watchlists -->
+		<!-- BICCode check etc     -->
+		<property name="fieldsToCheck">
+		    <list>		        
+		        <!-- global setting for all fields not explicitly mentioned -->
+		        <bean class="at.jps.sanction.model.FieldCheckConfig"  parent="defaultFieldConfig" >
+		       		<property name="fieldName" value="default" />		       		
+		        </bean>    
+		        		        
+		        <bean class="at.jps.sanction.model.FieldCheckConfig"  parent="defaultFieldConfig" > <!-- BIC fields -->
+		       		<property name="fieldName" value="53A,56A,57A,58A,59A,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA" />
+		       		<property name="handleAsBIC" value="true" />
+		        </bean>    
+		        
+		        <bean class="at.jps.sanction.model.FieldCheckConfig"  parent="defaultFieldConfig" > <!-- standard fields -->
+		       		<property name="fieldName" value="20,21R,23B,28D,32A,32B,33B,50K,53A,56A,57A,58A,59A,59,70,71A,KS,KH,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA,50F,59F" />		       		
+		        </bean>    
+		        		        		        
+		    </list>
+		</property>
 		
-		<property name="minTokenLen" value="2"/> <!-- minimal wordlength during anaysis shorter tokens are ignored -->
-		<property name="minRelVal" value="79"/> <!-- lower percentage limit of fuzzy equalness  -->
+		<property name="minTokenLen" value="2"/>
+		<property name="minRelVal" value="79"/>
 		<property name="minAbsVal" value="60"/>		
 		<property name="fuzzyVal" value="20"/>		
 		
-		<property name="checkFields" value="/Nm,/Ctry,/IBAN,/BIC,/AdrLine"/>  <!-- fieldnames to be checked depending on analyser implementation this can (as this that case) be substrings of fieldnames -->
-		<property name="BICFields" value="/BIC"/>		
-		<property name="fuzzyFields" value="/Nm,/AdrLine"/>		
+		<property name="checkFields" value="20,21R,23B,28D,32A,32B,33B,50K,53A,56A,57A,58A,59A,59,70,71A,KS,KH,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA,50F,59F"/>		
+		<property name="BICFields" value="53A,56A,57A,58A,59A,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA"/>		
+		<property name="fuzzyFields" value="20,21R,23B,28D,32A,32B,33B,50K,53A,56A,57A,58A,59A,59,70,71A,KS,KH,KOA,BBA,ABD,DCA,DSA,ZHA,ABA,UBA,50F,59F"/>		
+		
+		
+		<!-- Queues that will be used by GUI application -->
+		<!-- ALL KEYS HAVE TO BE FILLED !! -->
+		<property name="queues">
+		    <map>
+		        <entry key="inQueue" value-ref="InputQueue"/>
+		        
+		        <entry key="hitQueue" value-ref="HitQueue"/>
+		        <entry key="noHitQueue" value-ref="NoHitQueue"/>
+		        
+		        <!--  for 4AP not used by now -->
+		        <entry key="postProcessHitQueue" value-ref="PostHitQueue"/>
+		        <entry key="postProcessNoHitQueue" value-ref="PostNoHitQueue"/>
+		        
+		        <entry key="finalNoHitQueue" value-ref="FinalNoHitQueue"/>
+		        <entry key="finalHitQueue" value-ref="FinalHitQueue"/>
+		        
+		        <entry key="backlogQueue" value-ref="BacklogQueue"/>
+		        
+		    </map>
+		</property>
 		
 	</bean>
 ```
@@ -124,64 +197,41 @@ contains global settings specific to this stream
 This section configures the processing part of the specific stream. Define number of in-, output and processing workers. Define binding to specific queue implementations - where queue behaviour is predefined ! 
 
 ```xml
-  <bean id="StreamManagerSEPA" class="at.jps.sanction.domain.SanctionStreamManager" init-method="initialize" destroy-method="close" scope="singleton" lazy-init="true">
+   <bean id="StreamManagerSwift" class="at.jps.sanction.domain.payment.PaymentStreamManager" init-method="initialize" destroy-method="close" scope="singleton" lazy-init="true">
 
-		<property name="streamName" value="SEPA"/>
+		<property name="streamName" value="Swift"/>
 		
 		<property name="streamConfig">
-			<ref bean="StreamConfigSEPA"/>
+			<ref bean="StreamConfigSwift"/>
 		</property>
    
-		<property name="purgeQueuesOnStartup" value="true"/>
-   
-		<!-- workers counters -->
-		
-		<property name="nrWorkersInput" value="1"/>
-		<property name="nrWorkersOutputHit" value="0"/>
-		<property name="nrWorkersOutputNoHit" value="0"/>
-		<property name="nrWorkersError" value="1"/>
-		<property name="nrWorkersChecker" value="4"/>
-		<property name="nrWorkersPostHit" value="1"/>
-		<property name="nrWorkersPostNoHit" value="1"/>
+		<!-- workers -->
+		<!-- can almost be individually defined-->
+		<property name="workers" >
+			<list>
+				<!-- bring msgs from filesystem into system -->
+				<ref bean="InputProcessor"/>    
 				
-		<!-- used queues -->
+				<!-- hit analysis / in parallel = 4 times defined -->
+				<ref bean="MessageAnalyser"/>
+				<ref bean="MessageAnalyser"/>
+				<ref bean="MessageAnalyser"/>
+				<ref bean="MessageAnalyser"/>
 				
-		<property name="inputQueue" >
-			<ref bean="InputQueueFile"/>
-		</property>
-		
-		<property name="defectQueue" >
-			<ref bean="DefectQueueFile"/>
-		</property>
-		
-		<property name="hitQueue" >
-			<ref bean="HitQueueFile"/>
-		</property>
-		
-		<property name="noHitQueue" >
-			<ref bean="NoHitQueueFile"/>
-		</property>
-		
-		<property name="postProcessHitQueue" >
-			<ref bean="PostHitQueueFile"/>
-		</property>
-		
-		<property name="postProcessNoHitQueue" >
-			<ref bean="PostNoHitQueueFile"/>
-		</property>
+				<!-- analyse results -->
+				<ref bean="PostProcessorHit"/>
+				<ref bean="PostProcessorNoHit"/>
 
-		<property name="txNoHitOptimizationListHandler" >   
-   			<ref bean="OptiNoHitList"/>
+				<!-- document result -->
+				<ref bean="OutputProcessorHit"/>
+				<ref bean="OutputProcessorNoHit"/>
+				
+				<!-- collect unparsable msgs -->
+				<ref bean="ErrorProcessor"/>
+				
+			</list>			
 		</property>
-		
-		<property name="txHitOptimizationListHandler" >   
-   			<ref bean="OptiHitList"/>
-		</property>
-						
-		<property name="noWordHitListHandler" >   
-   			<ref bean="NoWordHitList"/>
-		</property>
-		
+			
 	</bean>
 
 ```
