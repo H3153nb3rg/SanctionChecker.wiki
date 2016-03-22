@@ -100,7 +100,8 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
    </bean>
 ```
 
-## SanctionChecker-Stream  
+
+# SanctionChecker-Stream  
 
 stream specific configuration which covers the data in and output as well as the internal processing is configured here. 
 
@@ -370,5 +371,75 @@ Each Worker should be defined with input and output queue
 			<ref bean="DefectQueue"/>
 		</property>	
 		
+	</bean>
+```
+
+#SanctionChecker-Queues
+
+Defines all queues used at runtime, their implementation class and name
+
+```xml
+<!-- Queue Definitions -->
+	
+	<bean id="GloablFileQueueConfig" abstract="true" init-method="initialize" destroy-method="close">
+		<property name="basePath" value="${Queue.Folder}\\swift"/>
+		<property name="capacity" value="1234"	   	 />		
+		<property name="streamName" value="swift"/>		
+		<property name="purgeQueuesOnStartup" value="true"/>
+	</bean>
+	
+	<bean id="InputQueue" class="at.jps.sanction.core.queue.file.FileInputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="InputQueue"/>		
+	</bean>
+	
+	<bean id="DefectQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="DefectQueue"/>		
+	</bean>
+	
+	<bean id="HitQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="HitQueue"/>		
+	</bean>
+	
+	<bean id="NoHitQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="NoHitQueue"/>		
+	</bean>
+	
+	<bean id="PostHitQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="PostHitQueue"/>		
+	</bean>
+	
+	<bean id="PostNoHitQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="PostNoHitQueue"/>		
+	</bean>
+	
+	<bean id="FinalNoHitQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="FinalNoHitQueue"/>		
+	</bean>
+	
+	<bean id="FinalHitQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="FinalHitQueue"/>		
+	</bean>
+	
+	<bean id="OutNoHitQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="OutNoHitQueue"/>		
+	</bean>
+	
+	<bean id="OutHitQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="OutHitQueue"/>		
+	</bean>
+	
+	<bean id="BacklogQueue" class="at.jps.sanction.core.queue.file.FileOutputQueue" init-method="initialize" destroy-method="close" parent="GloablFileQueueConfig" scope="singleton" lazy-init="true">		
+		<property name="name" value="BacklogQueue"/>		
+	</bean>
+		
+	
+    <bean id="JMXAMQClientAdapter" class="at.jps.sanction.core.monitoring.jmx.JMXAMQClient" scope="singleton" lazy-init="true">		
+		<property name="JMXServerUrl" value="service:jmx:rmi:///jndi/rmi://localhost:1616/jmxrmi"/>		
+		<property name="objectName" value="org.apache.activemq:BrokerName=localhost,Type=Broker"/>		
+	</bean>
+	
+    <bean id="JMXClientAdapter" class="at.jps.sanction.core.monitoring.jmx.JMXClient"  scope="singleton" lazy-init="true">		
+		<property name="JMXServerUrl" value="service:jmx:rmi:///jndi/rmi://localhost:1234/jmxrmi"/>		
+		<property name="objectName" value="Embargo:name=Queues"/>		
 	</bean>
 ```
