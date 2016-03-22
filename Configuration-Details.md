@@ -5,7 +5,7 @@ configuration is based on Spring IOC so all spring rules apply to the engine con
 the configuration is split in several modules which might be adapted/enhanced used alternativly or combined based on the desired target screnario. 
 All the sections will be discussed in detail to get a feeling on how things interact or configuration depends  
 
-# SanctionChecker
+# SanctionChecker.xml
 
 Configuration Root node for the analysis engine. A list of **streams** and the set of **watchlists **for analysis have to be provided.  
 
@@ -33,7 +33,7 @@ Configuration Root node for the analysis engine. A list of **streams** and the s
 </beans>
 ```
 
-# SanctionChecker-GLOBAL
+# SanctionChecker-GLOBAL.xml
 This file contains - global configuration items which are to be provided only once per installation.
 
 ```xml
@@ -101,12 +101,12 @@ Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for
 ```
 
 
-# SanctionChecker-Stream  
+# SanctionChecker-Stream-*.xml  
 
 stream specific configuration which covers the data in and output as well as the internal processing is configured here. 
 
 Proposal: 
-* Keep each Stream Configuration in its separate file and incude them in global config file. 
+* Keep each Stream Configuration in its separate file and include them in global config file. 
 * Keep Names in each file unique (if use plan to use them in parallel)
 
 ## StreamConfig
@@ -194,7 +194,7 @@ contains global settings specific to this stream
  
 ## SanctionStreamManager
 
-This section configures the processing part of the specific stream. Define number of in-, output and processing workers. Define binding to specific queue implementations - where queue behaviour is predefined ! 
+This section configures the processing part of the specific stream. Define number of in-, output and processing workers. Define binding to specific queue implementations - where queue behavior is predefined ! 
 
 ```xml
    <bean id="StreamManagerSwift" class="at.jps.sanction.domain.payment.PaymentStreamManager" init-method="initialize" destroy-method="close" scope="singleton" lazy-init="true">
@@ -374,7 +374,7 @@ Each Worker should be defined with input and output queue
 	</bean>
 ```
 
-#SanctionChecker-Queues
+#SanctionChecker-Queues-*.xml
 
 Defines all queues used at runtime, their implementation class and name
 
@@ -441,5 +441,88 @@ Defines all queues used at runtime, their implementation class and name
     <bean id="JMXClientAdapter" class="at.jps.sanction.core.monitoring.jmx.JMXClient"  scope="singleton" lazy-init="true">		
 		<property name="JMXServerUrl" value="service:jmx:rmi:///jndi/rmi://localhost:1234/jmxrmi"/>		
 		<property name="objectName" value="Embargo:name=Queues"/>		
+	</bean>
+```
+
+#SanctionChecker-GUI.xml
+
+This file contains GUI specific configuration options, like the field label mapping the accessible streams ...
+
+##GUIConfig
+
+```xml
+   <bean id="GUIConfig" class="at.jps.sl.gui.util.GUIConfigHolder" parent="ListConfig" scope="singleton" lazy-init="true">    
+
+		<property name="name" value="Transactions"/>   
+	
+
+		<!-- Streamconfigurations to work on / switch to -->
+		<property name="streamConfigs">
+		    <map>
+		        <entry key="Swift" value-ref="StreamConfigSwift"/>
+		        <!-- entry key="Sepa" value-ref="StreamConfigSepa"/-->			
+			</map>
+		</property>
+		
+		<!-- field colors -->
+		<property name="fieldColors" >
+			<map>
+				<entry key="UNCHECKED" value="#EBE9DA"/>
+				<entry key="HIT" value="#DDFFFF"/>
+				<entry key="SL" value="#C390D4"/>
+				<entry key="PEP" value="#A1D490"/>
+				<entry key="SAN" value="#90C3D4"/>
+				<entry key="KTO" value="#92C5D6"/>
+				<entry key="NCCT" value="#A3C695"/>
+			</map>
+		</property>
+		
+		<!-- field name mapping for TX -->
+		<!-- SEPA -->
+    		<property name="fieldNames" >
+			<map>
+				<entry key="/PmtInfId" value="Payment information ID"/>
+				<entry key="/PmtMtd" value="Payment method"/>
+				<entry key="/BtchBookg" value="Batch booking"/>
+				<entry key="/NbOfTxs" value="Number of Transactions"/>
+				<entry key="/CtrlSum" value="Control Sum"/>
+				<entry key="/Pmt TpInf/InstrPrty" value="Instruction priority"/>
+				<entry key="/SvcLvl/Cd" value="Service level code"/>
+				<entry key="/LclInstrm/Cd" value="Local instrument code"/>
+				<entry key="/CtgyPurp/Cd" value="Category purpose code"/>
+				<entry key="/ReqdExctnDt" value="Requested execution date"/>
+				<entry key="/Dbtr/Nm" value="Debtor name"/>
+				<entry key="/Dbtr/PstlAdr/PstCd" value="Debtor postal code"/>
+				<entry key="/Dbtr/PstlAdr/TwnNm" value="Debtor town name"/>
+				<entry key="/Dbtr/PstlAdr/Ctry" value="Debtor country"/>
+				<entry key="/Dbtr/PstlAdr/AdrLine" value="Debtor postal address line"/>
+				<entry key="/DbtrAcct/Id" value="Debtor organization identification"/>
+				<entry key="/DbtrAcct/Id/IBAN" value="Debtor account ID IBAN"/>
+				<entry key="/Ccy" value="Debtor account ID currency"/>
+				<entry key="/DbtrAcct/FinInstnId/BIC" value="Debtor agent BIC"/>
+				<entry key="/UltmtDbtr/Nm" value="Ultimate debtor name"/>
+				<entry key="/UltmtDbtr/Id" value="Ultimate debtor organization ID"/>
+				
+				<entry key="/ChrgBr" value="Charge bearer"/>
+				<entry key="/InstrId" value="Instruction identification"/>
+				<entry key="/EndToEndId" value="End to end identification"/>
+				<entry key="/InstdAmt Ccy" value="Instructed amount"/>
+				<entry key="/CdtrAgt/FinInstnId/BIC" value="Creditor agent BIC"/>
+				<entry key="/Cdtr/Nm" value="Creditor name"/>
+				<entry key="/Cdtr/PstlAdr/PstCd" value="Creditor postal code"/>
+				<entry key="/Cdtr/PstlAdr/TwnNm" value="Creditor town name"/>				
+				<entry key="/Cdtr/PstlAdr/Ctry" value="Creditor country"/>
+				<entry key="/Cdtr/PstlAdr/AdrLine" value="Creditor postal address line"/>
+				<entry key="/CdtrAcct/Id" value="Creditor organization identification"/>
+				<entry key="/CdtrAcct/Id/IBAN" value="Creditor account ID IBAN"/>
+				<entry key="/UltmtCdtr/Id" value="Ultimate creditor organization ID"/>
+				<entry key="/Purp/Cd" value="Purpose Code"/>
+				<entry key="/UltmtCdtr/RmtInf" value="Remittance Information"/>
+				<entry key="/UltmtCdtr/Nm" value="Ultimate creditor name"/>
+				<entry key="/Id" value="Ultimate creditor organization ID"/>
+		</map>
+		</property>
+    			
+				
 	</bean>
 ```
