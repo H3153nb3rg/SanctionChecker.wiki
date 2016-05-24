@@ -8,6 +8,7 @@ The following lists are supported (implemented)
 1. **OFAC ASDM List** (content free available = update supported)
 1. **Dow Jones Sanction List** (commerical provider - download not provided)
 1. **Individual SanctionLists** ( to be manually maintained)
+1. **Panama Leaks** ( static )
 
 ### Reference Lists
 
