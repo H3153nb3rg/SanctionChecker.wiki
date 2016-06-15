@@ -54,7 +54,7 @@ This file contains - global configuration items which are to be provided only on
 ```
  
 ## ListConfig
-Lists all Wachlists, RefrenceLists and ValueLists to be used during analysis for ALL active streams!  Provide Bean Names that are defined in the used spring configuration file.  
+Lists all Watchlists, ReferenceLists and ValueLists to be used during analysis for ALL active streams!  Provide Bean Names that are defined in the used Spring configuration file.  
 
 ```xml
    <!-- Global Watchlist Definition -->
