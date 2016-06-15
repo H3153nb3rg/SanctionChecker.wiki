@@ -526,3 +526,17 @@ This file contains GUI specific configuration options, like the field label mapp
 				
 	</bean>
 ```
+#SanctionChecker.properties
+ 
+In this property file the somme toplevel variables are defined.
+This file is loaded 
+* from filesystem location if CHECKER_CONFIG_PATH is defined in your JVM and pointing to the configuration directory where you Spring configuration is located
+* or from classpath if variable is not defined
+ 
+the following variables should be specified in this file:
+* Output.Folder  <-- directory where output workers are going to write to  
+* Input.Folder   <-- directory where input workers are going search for their files
+* Queue.Folder   <-- directory where file-based queues will be created
+* Watchlists.Folder   <-- directory where output watchlists will be loaded from
+* WatchlistsHist.Folder  <-- directory where watchlists are historized
+
