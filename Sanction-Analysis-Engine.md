@@ -60,8 +60,9 @@ for JMX Support for Checker add the following VM defines
  -Djava.rmi.server.hostname=localhost  
  -Dcom.sun.management.jmxremote.ssl=false  
  -Dcom.sun.management.jmxremote.port=1617  
-  
-  at.jps.sanction.core.Checker
+ -DCHECKER_CONFIG_PATH=C:/Temp/SanctionTest/config  <-- PATH TO CONFIGURATION FILES
+ -DCHECKER_LOG_PATH=C:/Temp/SanctionTest/logs       <-- PATH TO Log4J OUTPUT
+  at.jps.sanction.core.Checker SanctionChecker-Tiny.xml <-- PARAMETER: FILENAME OF SPRING CONFIG FILE
 
 
 
