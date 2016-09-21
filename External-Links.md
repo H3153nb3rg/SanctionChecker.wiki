@@ -7,3 +7,5 @@
 [SWIFT Message Field Definitions](https://www2.swift.com/uhbonline/books/public/en_uk/usgf_20160722/index.htm?subpage=title.htm)
 
 [SWIFT Message Structure](http://www.sepaforcorporates.com/swift-for-corporates/read-swift-message-structure/)
+
+[SWIFT MT Structure explained](http://www.ibm.com/support/knowledgecenter/SSBTEG_4.3.0/com.ibm.wbia_adapters.doc/doc/swift/swift72.htm#HDRI1023624)
