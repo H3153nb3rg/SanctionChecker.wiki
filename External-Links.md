@@ -13,3 +13,5 @@
 
 [SWIFT MT Structure explained](http://www.ibm.com/support/knowledgecenter/SSBTEG_4.3.0/com.ibm.wbia_adapters.doc/doc/swift/swift72.htm#HDRI1023624)
 
+
+[GEO Names](http://download.geonames.org/export/dump/)
