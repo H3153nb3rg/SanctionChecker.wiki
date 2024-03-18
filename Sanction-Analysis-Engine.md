@@ -18,6 +18,11 @@ Available implementation focussed on financial transaction analysis (SWIFT & SEP
 
 ![architectual overview](https://raw.githubusercontent.com/H3153nb3rg/SanctionChecker/master/SanctionChecker/tools/Overview.png)
 
+## Processing overview
+
+![architectual overview](https://raw.githubusercontent.com/H3153nb3rg/SanctionChecker/master/SanctionChecker/tools/MessageProcessing.png)
+
+
 ### Config
 
 In this chapter we will discuss the several sections of configuration as they appeare in the configuration file
